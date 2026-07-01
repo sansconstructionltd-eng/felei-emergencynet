@@ -1,0 +1,20 @@
+{
+    "default_server_config": {
+        "m.homeserver": {
+            "base_url": "http://192.168.10.1:8008",
+            "server_name": "felei.local"
+        },
+        "m.identity_server": {
+            "base_url": ""
+        }
+    },
+    "disable_custom_urls": true,
+    "disable_guests": false,
+    "brand": "Felei EmergencyNet Secure Chat",
+    "welcome_background_url": "",
+    "default_theme": "dark",
+    "show_labs_settings": false,
+    "features": {
+        "feature_spotlight": false
+    }
+}

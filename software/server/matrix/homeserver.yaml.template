@@ -1,0 +1,45 @@
+# Matrix Synapse homeserver configuration template for Felei EmergencyNet
+
+server_name: "{{DOMAIN}}"
+pid_file: /data/homeserver.pid
+
+# Port configurations
+listeners:
+  - port: 8008
+    tls: false
+    type: http
+    x_forwarded: true
+    resources:
+      - names: [client, federation]
+        compress: true
+
+# Database back-end connection pool (PostgreSQL)
+database:
+  name: psycopg2
+  args:
+    user: synapse_user
+    password: synapse_secure_password
+    database: synapse
+    host: db
+    port: 5432
+    cp_min: 5
+    cp_max: 10
+
+# Media storage path (Offline maps, shared emergency PDFs, audio)
+media_store_path: /data/media_store
+max_upload_size: 100M
+
+# Registration and Authentication policies
+# Critical configurations for offline environments where internet registration or SMTP is absent.
+enable_registration: true
+enable_registration_without_verification: true
+registration_shared_secret: "{{REGISTRATION_SECRET}}"
+
+# Security Configuration
+allow_guest_access: true
+enable_encryption: true
+encrypt_bootstrap: true
+
+# Logging settings
+log_config: "/data/{{DOMAIN}}.log.config"
+report_stats: false

@@ -1,0 +1,15 @@
+[Unit]
+Description=Felei EmergencyNet Battery Telemetry Monitor Daemon
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/monitor_ups.py
+Restart=always
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=felei-ups
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,42 @@
+# Hardened SSH Daemon Configuration for Felei EmergencyNet
+# Path on system: /etc/ssh/sshd_config.d/emergencynet.conf or /etc/ssh/sshd_config
+
+# Protocol and Ports
+Port {{SSH_PORT}}
+AddressFamily any
+ListenAddress 0.0.0.0
+
+# Logging
+SyslogFacility AUTH
+LogLevel INFO
+
+# Authentication Hardening
+LoginGraceTime 120
+PermitRootLogin no
+StrictModes yes
+MaxAuthTries 3
+MaxSessions 2
+
+# Public Key Authentication
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+
+# Disable Password-Based and Interactive Authentication
+PasswordAuthentication no
+PermitEmptyPasswords no
+ChallengeResponseAuthentication no
+KerberosAuthentication no
+GSSAPIAuthentication no
+
+# Environment and Shell Options
+UsePAM yes
+X11Forwarding no
+PrintMotd no
+AcceptEnv LANG LC_*
+
+# Client Keep-Alive Settings (To disconnect inactive connections)
+ClientAliveInterval 300
+ClientAliveCountMax 2
+
+# SFTP subsystem
+Subsystem sftp /usr/lib/openssh/sftp-server

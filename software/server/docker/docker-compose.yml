@@ -1,0 +1,101 @@
+version: '3.8'
+
+services:
+  # --- Database Back-end for Matrix Synapse ---
+  db:
+    image: postgres:15-alpine
+    container_name: felei_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: synapse
+      POSTGRES_USER: synapse_user
+      POSTGRES_PASSWORD: synapse_secure_password
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - emergency_net
+
+  # --- Matrix Synapse Homeserver ---
+  synapse:
+    image: matrixdotorg/synapse:latest
+    container_name: felei_synapse
+    restart: unless-stopped
+    ports:
+      - "8008:8008"   # Matrix Client API
+      - "8448:8448"   # Matrix Federation
+    volumes:
+      - synapse_data:/data
+    environment:
+      SYNAPSE_CONFIG_PATH: /data/homeserver.yaml
+    depends_on:
+      - db
+    networks:
+      - emergency_net
+
+  # --- Element Web Client Interface ---
+  element:
+    image: vectorim/element-web:latest
+    container_name: felei_element
+    restart: unless-stopped
+    ports:
+      - "8080:80"     # Moved to port 8080 to make port 80 available for the portal
+    volumes:
+      - ./element_config.json:/app/config.json:ro
+    networks:
+      - emergency_net
+
+  # --- Mumble Voice Server (Murmur) ---
+  mumble:
+    image: mumblevoip/mumble-server:latest
+    container_name: felei_mumble
+    restart: unless-stopped
+    ports:
+      - "64738:64738/tcp"
+      - "64738:64738/udp"
+    volumes:
+      - mumble_data:/data
+      - ../voice/murmur.ini:/etc/mumble/murmur.ini:ro
+    networks:
+      - emergency_net
+
+  # --- Unified Gateway Web Portal ---
+  webportal:
+    image: nginx:alpine
+    container_name: felei_portal
+    restart: unless-stopped
+    ports:
+      - "80:80"       # Expose primary landing page on port 80
+    volumes:
+      - ../web:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../shared_files:/usr/share/nginx/html/shared_files:ro  # Mount for shared PDFs/manuals
+      - ../map_tiles:/usr/share/nginx/html/tiles:ro            # Mount for cached OpenStreetMap tiles
+    networks:
+      - emergency_net
+
+  # --- Ollama Offline Local AI Model Runner ---
+  ollama:
+    image: ollama/ollama:latest
+    container_name: felei_ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434" # API endpoint exposed for portal query routing
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - emergency_net
+
+volumes:
+  postgres_data:
+    driver: local
+  synapse_data:
+    driver: local
+  mumble_data:
+    driver: local
+  ollama_data:
+    driver: local
+
+networks:
+  emergency_net:
+    driver: bridge

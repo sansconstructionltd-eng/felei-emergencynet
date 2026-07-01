@@ -1,0 +1,29 @@
+# dnsmasq configuration template for Felei EmergencyNet AP
+# Configures DHCP lease pool and local offline DNS redirects.
+
+# Bind to the wireless interface only
+interface=wlan0
+listen-address=192.168.10.1
+bind-interfaces
+
+# --- DHCP Server Configuration ---
+# Allocates dynamic IPs to client devices connecting via Wi-Fi
+dhcp-range={{WLAN0_DHCP_START}},{{WLAN0_DHCP_END}},255.255.255.0,24h
+
+# --- DNS Configuration ---
+# Offline local search domain
+domain={{DOMAIN}}
+local=/{{DOMAIN}}/
+
+# Local DNS Routing (Forces local service routing without the internet)
+# Redirects any query for the base domain or service subdomains directly to the Pi.
+address=/{{DOMAIN}}/192.168.10.1
+address=/portal.{{DOMAIN}}/192.168.10.1
+address=/chat.{{DOMAIN}}/192.168.10.1
+address=/voice.{{DOMAIN}}/192.168.10.1
+address=/maps.{{DOMAIN}}/192.168.10.1
+
+# Fallback upstream DNS resolvers (only utilized if the ethernet port eth0 is connected to internet WAN)
+server=1.1.1.1
+server=8.8.8.8
+no-dhcp-interface=eth0

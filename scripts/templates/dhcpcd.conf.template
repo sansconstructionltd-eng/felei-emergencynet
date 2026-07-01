@@ -1,0 +1,30 @@
+# /etc/dhcpcd.conf template for Felei EmergencyNet
+# This file sets up static IP allocations for the Ethernet interface (eth0)
+# and the Wi-Fi interface (wlan0) which hosts the emergency access point.
+
+# Global options
+hostname
+clientid
+persistent
+option rapid_commit
+option domain_name_servers, domain_name, domain_search, host_name
+option classless_static_routes
+option interface_mtu
+require dhcp_server_identifier
+slaac private
+
+# --- Ethernet Interface (eth0) Configuration ---
+# Used for management, updates, or connecting to an upstream WAN router
+interface eth0
+static ip_address={{ETH0_IP}}/24
+static routers={{ETH0_ROUTER}}
+static domain_name_servers={{ETH0_DNS}}
+
+# --- Wireless Interface (wlan0) Configuration ---
+# Used to host the Felei EmergencyNet standalone local wireless network.
+# IMPORTANT: "nogateway" is set so that client phones connected to the local
+# Wi-Fi network do not attempt to route internet packets through the Pi unless
+# a gateway WAN is specifically bridged.
+interface wlan0
+static ip_address={{WLAN0_IP}}/24
+nogateway

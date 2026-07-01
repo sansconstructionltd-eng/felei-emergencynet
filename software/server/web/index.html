@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felei EmergencyNet Portal</title>
+    
+    <!-- Leaflet.js CSS (Local copy recommended for complete offline operation) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <header class="app-header">
+        <div class="logo-container">
+            <span class="logo-icon">📡</span>
+            <h1>Felei EmergencyNet</h1>
+        </div>
+        <div class="system-status">
+            <span class="status-indicator online"></span>
+            <span id="status-text">OFFLINE LOCAL NET ACTIVE</span>
+        </div>
+    </header>
+
+    <main class="grid-container">
+        <!-- Communication & Actions Grid (Left) -->
+        <section class="left-panel">
+            <div class="panel-card glass">
+                <h2>Services Directory</h2>
+                <p class="subtitle">Select a tool to interact with the local server node.</p>
+                
+                <div class="services-grid">
+                    <a href="http://192.168.10.1:8080" target="_blank" class="service-card glass-hover">
+                        <span class="service-icon">💬</span>
+                        <div class="service-info">
+                            <h3>Secure Chat</h3>
+                            <p>End-to-end encrypted messaging via Element/Matrix.</p>
+                        </div>
+                    </a>
+                    
+                    <a href="mumble://192.168.10.1" class="service-card glass-hover">
+                        <span class="service-icon">🔊</span>
+                        <div class="service-info">
+                            <h3>Voice Portal</h3>
+                            <p>Launch Mumble Voice Channel (Push-to-Talk).</p>
+                        </div>
+                    </a>
+
+                    <a href="/shared_files/" target="_blank" class="service-card glass-hover">
+                        <span class="service-icon">📁</span>
+                        <div class="service-info">
+                            <h3>Shared Storage</h3>
+                            <p>Access emergency documents, maps, and guides.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Offline Maps Module -->
+            <div class="panel-card glass map-panel">
+                <div class="panel-header">
+                    <h2>Offline GIS Mapping</h2>
+                    <span class="badge">Leaflet Local Engine</span>
+                </div>
+                <div id="map"></div>
+                <div class="map-controls">
+                    <button id="btn-freetown" class="btn-secondary">Center Freetown</button>
+                    <button id="btn-markers" class="btn-secondary">Show Medical Centers</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Offline AI Assistant (Right) -->
+        <section class="right-panel">
+            <div class="panel-card glass chat-panel">
+                <div class="panel-header">
+                    <h2>Offline AI Guide</h2>
+                    <span class="badge" id="ai-model-badge">Ollama Active</span>
+                </div>
+                <div class="chat-container" id="chat-box">
+                    <div class="message assistant">
+                        Hello! I am your local Felei EmergencyNet assistant. How can I assist you with offline maps, first aid, or device troubleshooting?
+                    </div>
+                </div>
+                <div class="input-container">
+                    <input type="text" id="chat-input" placeholder="Ask a question..." autocomplete="off">
+                    <button id="send-btn" class="btn-primary">Send</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Leaflet.js script (Local copy recommended for complete offline operation) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js"></script>
+</body>
+</html>

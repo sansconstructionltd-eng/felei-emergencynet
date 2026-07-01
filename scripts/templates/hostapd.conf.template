@@ -1,0 +1,24 @@
+# hostapd configuration template for Felei EmergencyNet AP
+interface=wlan0
+driver=nl80211
+
+# SSID (Broadcast Name)
+ssid={{SSID}}
+
+# Operational Mode: g = 2.4GHz band (most compatible/widest range)
+hw_mode=g
+channel={{CHANNEL}}
+
+# Wireless Protocol Tweaks
+wmm_enabled=1
+macaddr_acl=0
+auth_algs=1
+ignore_broadcast_ssid=0
+
+# --- WPA2 Security Configuration ---
+# To make this an open/unsecured AP, comment out the lines below.
+wpa=2
+wpa_passphrase={{WPA_PASSPHRASE}}
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=TKIP CCMP
+rsn_pairwise=CCMP
