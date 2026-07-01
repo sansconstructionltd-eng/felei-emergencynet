@@ -1,0 +1,58 @@
+# ============================================
+# Felei EmergencyNet — .gitignore
+# ============================================
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ----- Node / npm (if used for tooling) -----
+node_modules/
+npm-debug.log*
+
+# ----- OS Generated Files -----
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ----- IDE / Editor Files -----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ----- Environment & Secrets -----
+.env
+.env.local
+*.pem
+*.key
+*.crt
+
+# ----- Docker Runtime -----
+docker-compose.override.yml
+
+# ----- Large Binary Files (download at deploy time) -----
+# AI model weights (too large for Git — download via setup script)
+software/server/ai/models/
+*.gguf
+*.bin
+
+# Offline map tile packs (too large for Git — download separately)
+map_tiles/*.mbtiles
+map_tiles/*.pmtiles
+
+# ----- Logs & Temp -----
+*.log
+tmp/
+temp/
