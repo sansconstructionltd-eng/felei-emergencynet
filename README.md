@@ -32,7 +32,7 @@ graph TD
     end
 
     %% Network Connections
-    Client Devices <-->|Wi-Fi Local Network| AP_Service
+    Client Devices -->|Wi-Fi Local Network| AP_Service
     AP_Service <--> FW
     FW <--> Web_Dash
     FW <--> FastAPI_Gateway
